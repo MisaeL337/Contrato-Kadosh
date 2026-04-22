@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contrato — Kadosh Tech</title>
+<link rel="icon" type="image/png" href="faviconKadosh.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:#0f1b3d; --blue:#1a3a8f; --sky:#3b9de1; --light-sky:#60b8f0;
+  --white:#f4f7ff; --muted:#8a9cc5; --card:#141f45; --line:rgba(59,157,225,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh;position:relative;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+.glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(59,157,225,0.11) 0%,transparent 70%);top:-80px;right:-80px;pointer-events:none;z-index:0;}
+.glow2{position:fixed;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(26,58,143,0.15) 0%,transparent 70%);bottom:40px;left:-60px;pointer-events:none;z-index:0;}
+
+.page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:52px 32px 80px;}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:36px;border-bottom:1px solid var(--line);margin-bottom:48px;flex-wrap:wrap;gap:16px;}
+.logo-wrap{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--blue),var(--sky));border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;flex-shrink:0;}
+.logo-text strong{display:block;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:.04em;}
+.logo-text span{font-size:10px;color:var(--sky);letter-spacing:.18em;text-transform:uppercase;}
+.doc-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,157,225,.1);border:1px solid rgba(59,157,225,.3);border-radius:6px;padding:8px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);}
+
+/* SECTION LABEL */
+.slabel{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.slabel::after{content:'';flex:1;height:1px;background:var(--line);}
+
+/* CONFIG BLOCK */
+.config-block{background:rgba(59,157,225,.07);border:1px solid rgba(59,157,225,.25);border-radius:12px;padding:22px 24px;margin-bottom:44px;}
+.config-block p{font-size:12px;color:var(--sky);margin-bottom:14px;letter-spacing:.04em;}
+.config-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.cfg-item{display:flex;flex-direction:column;gap:5px;}
+.cfg-item label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+.cfg-item input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:7px;padding:9px 12px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.cfg-item input:focus{border-color:var(--sky);}
+.cfg-item input::placeholder{color:var(--muted);opacity:.6;}
+
+/* CONTRACT BODY */
+.contract-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px 36px;margin-bottom:44px;line-height:1.8;}
+.contract-box h2{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-align:center;text-transform:uppercase;margin-bottom:28px;color:var(--white);}
+.contract-box .parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px;}
+.party-block{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:18px 20px;}
+.party-block h4{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:10px;}
+.party-block p{font-size:13px;color:var(--white);margin-bottom:4px;}
+.party-block span{color:var(--muted);}
+.fill{color:var(--light-sky);font-weight:500;}
+
+.clause{margin-bottom:22px;}
+.clause-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:8px;}
+.clause p{font-size:13px;color:#c8d5f0;line-height:1.8;}
+
+/* SIGNATURE SECTION */
+.sig-section{margin-bottom:44px;}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.sig-block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;}
+.sig-block h4{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:14px;}
+canvas{display:block;background:rgba(255,255,255,.04);border:1px dashed rgba(59,157,225,.3);border-radius:8px;cursor:crosshair;touch-action:none;width:100%;}
+.sig-actions{display:flex;gap:8px;margin-top:10px;}
+.btn-clear{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:7px 14px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:border-color .2s,color .2s;}
+.btn-clear:hover{border-color:rgba(59,157,225,.4);color:var(--white);}
+.sig-typed{display:flex;flex-direction:column;gap:6px;}
+.sig-typed input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:7px;padding:9px 12px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.sig-typed input:focus{border-color:var(--sky);}
+.sig-typed small{font-size:11px;color:var(--muted);}
+
+/* ACCEPT */
+.accept-section{text-align:center;margin-bottom:44px;}
+.date-line{font-size:13px;color:var(--muted);margin-bottom:22px;}
+.btn-accept{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--sky),var(--light-sky));color:var(--navy);font-family:'Syne',sans-serif;font-weight:800;font-size:15px;padding:16px 40px;border-radius:10px;border:none;cursor:pointer;transition:opacity .2s,transform .15s;letter-spacing:.04em;}
+.btn-accept:hover{opacity:.88;transform:translateY(-2px);}
+.btn-accept svg{width:20px;height:20px;fill:var(--navy);}
+
+/* SUCCESS */
+.success-banner{display:none;background:linear-gradient(90deg,rgba(26,58,143,.6),rgba(59,157,225,.2));border:1px solid rgba(59,157,225,.45);border-radius:12px;padding:24px 28px;margin-bottom:28px;text-align:center;}
+.success-banner h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--light-sky);margin-bottom:6px;}
+.success-banner p{font-size:13px;color:var(--muted);}
+.btn-print{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(59,157,225,.12);border:1px solid rgba(59,157,225,.35);border-radius:7px;padding:10px 22px;color:var(--sky);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .2s;}
+.btn-print:hover{background:rgba(59,157,225,.22);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer .brand{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--muted);}
+footer .brand span{color:var(--sky);}
+footer p{font-size:11px;color:var(--muted);}
+
+/* PRINT */
+@media print{
+  body{background:#fff;color:#000;}
+  body::before,.glow,.glow2{display:none;}
+  .config-block,.sig-actions,.accept-section,.success-banner .btn-print,footer{display:none!important;}
+  .contract-box,.sig-block{border:1px solid #ccc;background:#fff;}
+  canvas{border:1px solid #999;}
+  .clause p,.party-block p{color:#222;}
+  .clause-title,.party-block h4,.slabel{color:#1a3a8f;}
+  .fill{color:#1a3a8f;}
+}
+
+@media(max-width:600px){
+  .page{padding:36px 16px 60px;}
+  .contract-box{padding:24px 18px;}
+  .contract-box .parties{grid-template-columns:1fr;}
+  .sig-grid{grid-template-columns:1fr;}
+  .config-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="glow2"></div>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">
+        <strong>KADOSH</strong>
+        <span>Tech</span>
+      </div>
+    </div>
+    <div class="doc-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Contrato de Prestação de Serviços
+    </div>
+  </header>
+
+  <!-- CONFIG PARA VOCÊ (prestador) -->
+  <div class="config-block">
+    <p>✏️ &nbsp;PREENCHA ANTES DE ENVIAR AO CLIENTE — dados do projeto</p>
+    <div class="config-grid">
+      <div class="cfg-item">
+        <label>Objeto / Tipo de Site</label>
+        <input id="cfg-objeto" placeholder="Ex: Site institucional para locadora" value="Site institucional para locadora executiva"/>
+      </div>
+      <div class="cfg-item">
+        <label>Valor Total (R$)</label>
+        <input id="cfg-valor" placeholder="Ex: 2.000,00" value="2.000,00"/>
+      </div>
+      <div class="cfg-item">
+        <label>Manutenção Mensal (R$)</label>
+        <input id="cfg-manut" placeholder="Ex: 150,00" value="150,00"/>
+      </div>
+      <div class="cfg-item">
+        <label>Prazo de Entrega</label>
+        <input id="cfg-prazo" placeholder="Ex: 15 dias úteis" value="15 dias úteis"/>
+      </div>
+      <div class="cfg-item">
+        <label>Vigência Manutenção</label>
+        <input id="cfg-vigencia" placeholder="Ex: 12 meses" value="12 meses"/>
+      </div>
+      <div class="cfg-item">
+        <label>Cidade / Data</label>
+        <input id="cfg-cidade" placeholder="Ex: São Paulo, SP" value="São Paulo, SP"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTRATO -->
+  <section>
+    <p class="slabel">Documento</p>
+    <div class="contract-box" id="contract-body">
+      <h2>Contrato de Prestação de Serviços de Desenvolvimento Web</h2>
+
+      <div class="parties">
+        <div class="party-block">
+          <h4>Contratante</h4>
+          <p><span>Nome: </span><span class="fill" id="v-nome">___________________</span></p>
+          <p><span>Empresa: </span><span class="fill" id="v-empresa">___________________</span></p>
+          <p><span>CPF/CNPJ: </span><span class="fill" id="v-doc">___________________</span></p>
+        </div>
+        <div class="party-block">
+          <h4>Contratado</h4>
+          <p><span>Empresa: </span>Kadosh Tech</p>
+          <p><span>CPF: </span>368.064.238-50</p>
+          <p><span>E-mail: </span>kadoshtech33@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 1 — Objeto do Contrato</p>
+        <p>Criação e implementação de <span class="fill" id="v-objeto">site institucional</span>, contendo: apresentação institucional da empresa, seção "Sobre", exibição de fotos e serviços, formulário de contato integrado ao WhatsApp do CONTRATANTE, estrutura otimizada para captação de clientes e design responsivo para desktop e dispositivos móveis.</p>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 2 — Valor do Desenvolvimento</p>
+        <p>Pelo desenvolvimento do site descrito neste contrato, o CONTRATANTE pagará ao CONTRATADO o valor de <strong class="fill">R$ <span id="v-valor">2.000,00</span></strong>. Forma de pagamento: 50% no início e 50% na entrega, ou outro formato acordado entre as partes.</p>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 3 — Manutenção Mensal</p>
+        <p>Após a entrega do site será cobrado o valor de <strong class="fill">R$ <span id="v-manut">150,00</span>/mês</strong>, incluindo: manutenção técnica e suporte básico, pequenas alterações de conteúdo, monitoramento de funcionamento e atualizações quando necessário. O serviço de manutenção terá vigência mínima de <span class="fill" id="v-vigencia">12 meses</span>. Não inclui redesign completo ou novas funcionalidades. O não pagamento poderá resultar na suspensão do suporte.</p>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 4 — Prazo de Entrega</p>
+        <p>O prazo de entrega do site será de até <strong class="fill"><span id="v-prazo">15 dias úteis</span></strong> após envio de todas as informações necessárias pelo CONTRATANTE.</p>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 5 — Responsabilidades do Contratante</p>
+        <p>O CONTRATANTE se compromete a fornecer textos, imagens, informações da empresa, dados para contato e feedback dentro de prazo razoável. Atrasos podem impactar o prazo de entrega. Custos de terceiros, como registro de domínio e hospedagem anual, são de responsabilidade exclusiva do CONTRATANTE.</p>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 6 — Rescisão</p>
+        <p>Qualquer parte pode rescindir o contrato mediante aviso prévio de 30 dias. Valores já pagos não serão reembolsados após início do desenvolvimento. Caso o CONTRATANTE rescinda o contrato antes do prazo final de manutenção, fica estabelecida multa rescisória de 50% sobre o valor total contratado, a ser paga imediatamente.</p>
+      </div>
+
+      <div class="clause">
+        <p class="clause-title">Cláusula 7 — Aceite</p>
+        <p>Ambas as partes declaram ter lido, compreendido e estar de acordo com todos os termos deste contrato, concordando com sua validade em formato digital.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DADOS DO CLIENTE (preenchidos por ele) -->
+  <section style="margin-bottom:44px;">
+    <p class="slabel">Dados do Contratante</p>
+    <div class="config-block" style="margin-bottom:0;">
+      <p>📋 &nbsp;PREENCHA SEUS DADOS</p>
+      <div class="config-grid">
+        <div class="cfg-item">
+          <label>Nome Completo *</label>
+          <input id="in-nome" placeholder="Seu nome completo" oninput="updateField('v-nome',this.value||'___________________')"/>
+        </div>
+        <div class="cfg-item">
+          <label>Empresa (se houver)</label>
+          <input id="in-empresa" placeholder="Nome da empresa" oninput="updateField('v-empresa',this.value||'___________________')"/>
+        </div>
+        <div class="cfg-item">
+          <label>CPF ou CNPJ *</label>
+          <input id="in-doc" placeholder="000.000.000-00" oninput="updateField('v-doc',this.value||'___________________')"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSINATURAS -->
+  <section class="sig-section">
+    <p class="slabel">Assinaturas</p>
+    <div class="sig-grid">
+      <div class="sig-block">
+        <h4>Assinatura do Contratante</h4>
+        <canvas id="canvas-client" height="130"></canvas>
+        <div class="sig-actions">
+          <button class="btn-clear" onclick="clearCanvas('canvas-client')">Limpar</button>
+        </div>
+        <div class="sig-typed" style="margin-top:12px;">
+          <input id="name-client" placeholder="Digite seu nome (confirmação)" />
+          <small>Assine no espaço acima com o mouse ou dedo</small>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4>Assinatura — Kadosh Tech</h4>
+        <canvas id="canvas-kadosh" height="130"></canvas>
+        <div class="sig-actions">
+          <button class="btn-clear" onclick="clearCanvas('canvas-kadosh')">Limpar</button>
+        </div>
+        <div class="sig-typed" style="margin-top:12px;">
+          <input id="name-kadosh" value="Kadosh Tech — Misael" />
+          <small>Prestador de serviços</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACEITE -->
+  <div class="accept-section">
+    <p class="date-line" id="date-line"></p>
+    <button class="btn-accept" onclick="acceptContract()">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Assinar e Aceitar o Contrato
+    </button>
+  </div>
+
+  <!-- SUCESSO -->
+  <div class="success-banner" id="success-banner">
+    <h3>✅ Contrato Assinado com Sucesso!</h3>
+    <p id="success-msg">O contrato foi aceito digitalmente.</p>
+    <button class="btn-print" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimir / Salvar PDF
+    </button>
+  </div>
+
+  <footer>
+    <div class="brand">KADOSH<span>TECH</span></div>
+    <p>Desenvolvimento Web & Soluções Digitais — São Paulo, SP</p>
+  </footer>
+
+</div>
+
+<script>
+// ── Config → contrato ──────────────────────────
+function updateField(id, val){
+  const el = document.getElementById(id);
+  if(el) el.textContent = val;
+}
+function syncConfig(){
+  updateField('v-objeto', document.getElementById('cfg-objeto').value || 'site institucional');
+  updateField('v-valor',  document.getElementById('cfg-valor').value  || '2.000,00');
+  updateField('v-manut',  document.getElementById('cfg-manut').value  || '150,00');
+  updateField('v-prazo',  document.getElementById('cfg-prazo').value  || '15 dias úteis');
+  updateField('v-vigencia',document.getElementById('cfg-vigencia').value || '12 meses');
+}
+document.querySelectorAll('.config-block input').forEach(i => i.addEventListener('input', syncConfig));
+syncConfig();
+
+// ── Data atual ─────────────────────────────────
+const now = new Date();
+const locale = now.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+document.getElementById('date-line').textContent =
+  (document.getElementById('cfg-cidade').value || 'São Paulo, SP') + ', ' + locale;
+document.getElementById('cfg-cidade').addEventListener('input', function(){
+  document.getElementById('date-line').textContent = (this.value||'São Paulo, SP') + ', ' + locale;
+});
+
+// ── Canvas signature ───────────────────────────
+function initCanvas(id){
+  const canvas = document.getElementById(id);
+  canvas.width = canvas.offsetWidth;
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = '#60b8f0';
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  let drawing = false, lx=0, ly=0;
+
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return {x:(src.clientX-r.left)*(canvas.width/r.width), y:(src.clientY-r.top)*(canvas.height/r.height)};
+  }
+  function start(e){e.preventDefault();drawing=true;const p=pos(e);lx=p.x;ly=p.y;}
+  function draw(e){
+    if(!drawing)return;e.preventDefault();
+    const p=pos(e);
+    ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();
+    lx=p.x;ly=p.y;
+  }
+  function stop(){drawing=false;}
+  canvas.addEventListener('mousedown',start);
+  canvas.addEventListener('mousemove',draw);
+  canvas.addEventListener('mouseup',stop);
+  canvas.addEventListener('mouseleave',stop);
+  canvas.addEventListener('touchstart',start,{passive:false});
+  canvas.addEventListener('touchmove',draw,{passive:false});
+  canvas.addEventListener('touchend',stop);
+}
+function clearCanvas(id){
+  const c=document.getElementById(id);
+  c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+function isCanvasSigned(id){
+  const data=document.getElementById(id).getContext('2d').getImageData(0,0,
+    document.getElementById(id).width, document.getElementById(id).height).data;
+  return data.some(v=>v!==0);
+}
+window.addEventListener('load',()=>{initCanvas('canvas-client');initCanvas('canvas-kadosh');});
+window.addEventListener('resize',()=>{
+  ['canvas-client','canvas-kadosh'].forEach(id=>{
+    const c=document.getElementById(id);
+    c.width=c.offsetWidth;
+  });
+});
+
+// ── Aceitar contrato ───────────────────────────
+function acceptContract(){
+  const nome  = document.getElementById('in-nome').value.trim();
+  const cpf   = document.getElementById('in-doc').value.trim();
+  if(!nome){ alert('Por favor, preencha seu nome completo.'); return; }
+  if(!cpf){  alert('Por favor, preencha seu CPF ou CNPJ.'); return; }
+  if(!isCanvasSigned('canvas-client')){
+    alert('Por favor, assine no campo de assinatura do Contratante.'); return;
+  }
+  const banner = document.getElementById('success-banner');
+  banner.style.display='block';
+  document.getElementById('success-msg').textContent =
+    `Contrato aceito digitalmente por ${nome} (${cpf}) em ${locale}.`;
+  document.querySelector('.btn-accept').disabled=true;
+  document.querySelector('.btn-accept').style.opacity='0.5';
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+</script>
+</body>
+</html>
